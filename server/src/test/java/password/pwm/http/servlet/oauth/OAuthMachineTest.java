@@ -189,6 +189,8 @@ public class OAuthMachineTest
         Assert.assertTrue( method.sendCredentialsInHeader() );
         Assert.assertFalse( method.sendCredentialsInBody() );
         Assert.assertFalse( method.requiresCredentialsInBody() );
+        Assert.assertTrue( method.sendAccessTokenInHeader() );
+        Assert.assertFalse( method.sendAccessTokenInBody() );
     }
 
     @Test
@@ -199,6 +201,8 @@ public class OAuthMachineTest
         Assert.assertFalse( method.sendCredentialsInHeader() );
         Assert.assertTrue( method.sendCredentialsInBody() );
         Assert.assertTrue( method.requiresCredentialsInBody() );
+        Assert.assertFalse( method.sendAccessTokenInHeader() );
+        Assert.assertTrue( method.sendAccessTokenInBody() );
     }
 
     @Test
@@ -209,6 +213,8 @@ public class OAuthMachineTest
         Assert.assertTrue( method.sendCredentialsInHeader() );
         Assert.assertTrue( method.sendCredentialsInBody() );
         Assert.assertFalse( method.requiresCredentialsInBody() );
+        Assert.assertTrue( method.sendAccessTokenInHeader() );
+        Assert.assertTrue( method.sendAccessTokenInBody() );
     }
 
     /**

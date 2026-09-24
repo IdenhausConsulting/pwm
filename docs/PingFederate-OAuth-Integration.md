@@ -37,6 +37,11 @@ request. PingFederate rejects a token request that carries the client credential
 Authorization header and the request body with an `invalid_request` error. This is the single most
 common cause of a failed Ping integration. The default remains "both" because NetIQ OSP requires it.
 
+The same setting controls how the access token is sent to the profile/userinfo service (only used
+when no User Name Claim is configured): `basic` sends only an `Authorization: Bearer` header, `post`
+sends only an `access_token` form parameter, and `both` sends both. RFC 6750 §2 forbids sending the
+token more than one way, and PingFederate's userinfo endpoint answers "both" with HTTP 400.
+
 ### 2. OAuth/OIDC User Name Claim
 
 - **Setting:** `OAuth/OIDC User Name Claim` (`oauth.idserver.usernameClaim` /

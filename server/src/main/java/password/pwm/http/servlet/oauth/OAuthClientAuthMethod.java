@@ -32,6 +32,10 @@ package password.pwm.http.servlet.oauth;
  * <p>The default is {@link #both}, which preserves PWM's long-standing behavior.  Deployments
  * against a strict authorization server select {@link #basic} or {@link #post} to match how the
  * client is registered.</p>
+ *
+ * <p>The same setting governs how the access token is presented to the profile/userinfo service:
+ * {@link #basic} sends only the bearer header, {@link #post} sends only the form parameter, and
+ * {@link #both} sends both.</p>
  */
 public enum OAuthClientAuthMethod
 {
@@ -67,5 +71,24 @@ public enum OAuthClientAuthMethod
     boolean requiresCredentialsInBody()
     {
         return this == post;
+    }
+
+    /**
+     * Whether the access token is sent as an RFC 6750 {@code Authorization: Bearer} header on
+     * profile/userinfo requests.
+     */
+    boolean sendAccessTokenInHeader()
+    {
+        return this != post;
+    }
+
+    /**
+     * Whether the access token is sent as an {@code access_token} form parameter on
+     * profile/userinfo requests.  RFC 6750 section 2 forbids sending the token by more than one
+     * method, which PingFederate enforces with a 400 response; NetIQ OSP expects the parameter.
+     */
+    boolean sendAccessTokenInBody()
+    {
+        return this != basic;
     }
 }
